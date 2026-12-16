@@ -1,0 +1,11 @@
+data/
+submissions/
+transfer/*/frames/
+transfer/*/preds/
+transfer/*/preds_fixed_trees/
+__pycache__/
+.env
+.DS_Store
+*.log
+data_flights/
+transfer/*/preds_other/

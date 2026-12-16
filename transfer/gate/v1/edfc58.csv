@@ -1,0 +1,10 @@
+experiment,parent,decision,gain,lo,hi,auc,parent_auc,columns,rows_check,model,same_as,reason,seconds
+002_portfolio_preprocess,baseline,approve,,,,0.84062,0.84062,27,10938,xgb,baseline,"Not judged: same columns as baseline, only the model settings change.",2.2
+003_portfolio_autocat,baseline,approve,,,,0.84062,0.84062,27,10938,xgb,baseline,"Not judged: same columns as baseline, only the model settings change.",0.0
+004_career_ratios,baseline,skip,-1e-05,-0.00078,0.00087,0.84061,0.84062,33,10938,xgb,,No gain a second model can see: -0.0000 AUC over baseline (-0.0008 to +0.0009) with xgb on 10938 rows outside the fold. Not worth a TabPFN run.,3.7
+005_peer_pay,baseline,skip,-0.00024,-0.0011,0.00057,0.84038,0.84062,36,10938,xgb,,No gain a second model can see: -0.0002 AUC over baseline (-0.0011 to +0.0006) with xgb on 10938 rows outside the fold. Not worth a TabPFN run.,3.6
+006_strain_scores,baseline,skip,-0.00081,-0.00223,0.00066,0.83981,0.84062,40,10938,xgb,,No gain a second model can see: -0.0008 AUC over baseline (-0.0022 to +0.0007) with xgb on 10938 rows outside the fold. Not worth a TabPFN run.,3.8
+007_value_counts,baseline,skip,-0.00142,-0.00284,-0.00011,0.8392,0.84062,52,10938,xgb,,No gain a second model can see: -0.0014 AUC over baseline (-0.0028 to -0.0001) with xgb on 10938 rows outside the fold. Not worth a TabPFN run.,6.2
+008_reward_gap,baseline,skip,-0.00026,-0.00105,0.00055,0.84036,0.84062,38,10938,xgb,,No gain a second model can see: -0.0003 AUC over baseline (-0.0010 to +0.0005) with xgb on 10938 rows outside the fold. Not worth a TabPFN run.,3.4
+009_onehot_small_cats,baseline,skip,,,,0.84038,0.84062,36,10938,xgb,005_peer_pay,"Same columns as 005_peer_pay, which the gate skipped.",0.0
+010_no_sign_flip,baseline,skip,,,,0.84038,0.84062,36,10938,xgb,005_peer_pay,"Same columns as 005_peer_pay, which the gate skipped.",0.0

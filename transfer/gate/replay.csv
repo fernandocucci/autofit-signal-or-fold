@@ -1,0 +1,4 @@
+session,case,experiments,judged,skipped,tokens_all,tokens_skipped,pick_autofit,pick_gated,columns_autofit,columns_gated,holdout_rows,tabpfn4_autofit,tabpfn4_gated,tabpfn4_diff,tabpfn4_lo,tabpfn4_hi,xgbes_autofit,xgbes_gated,xgbes_diff,xgbes_lo,xgbes_hi
+edfc58,attrition,9,5,7,113566,89510,005_peer_pay,002_portfolio_preprocess,edfc58_005_peer_pay,baseline,100000,0.83244,0.8325,6e-05,-3e-05,0.00016,0.83218,0.83208,-9e-05,-0.0003,0.00015
+676493,attrition,9,4,5,112012,63900,008_no_sign_flip,008_no_sign_flip,baseline,baseline,100000,0.8325,0.8325,0.0,0.0,0.0,0.83208,0.83208,0.0,0.0,0.0
+806daf,flights,14,10,8,200164,122196,014_no_outlier_clip,006_traffic_anomaly,806daf_012_airport_trend,806daf_006_traffic_anomaly,30000,0.80068,0.80156,0.00088,-0.00065,0.00246,0.7504,0.74523,-0.00517,-0.0074,-0.00318

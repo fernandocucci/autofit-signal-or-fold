@@ -1,0 +1,10 @@
+experiment,parent,decision,gain,lo,hi,auc,parent_auc,columns,rows_check,model,same_as,reason,seconds
+002_portfolio_preprocess,baseline,approve,,,,0.84062,0.84062,27,10938,xgb,baseline,"Not judged: same columns as baseline, only the model settings change.",2.2
+003_portfolio_autocat,baseline,approve,,,,0.84062,0.84062,27,10938,xgb,baseline,"Not judged: same columns as baseline, only the model settings change.",0.0
+004_user_logreg_score,baseline,skip,0.00057,-0.00071,0.00201,0.84119,0.84062,28,10938,xgb,,No gain a second model can see: +0.0006 AUC over baseline (-0.0007 to +0.0020) with xgb on 10938 rows outside the fold. Not worth a TabPFN run.,2.4
+005_user_pairwise_products,baseline,skip,-0.00015,-0.00097,0.00058,0.84047,0.84062,30,10938,xgb,,No gain a second model can see: -0.0001 AUC over baseline (-0.0010 to +0.0006) with xgb on 10938 rows outside the fold. Not worth a TabPFN run.,3.9
+006_original_value_rates,baseline,skip,-0.00038,-0.0009,0.00017,0.84023,0.84062,54,10938,xgb,,No gain a second model can see: -0.0004 AUC over baseline (-0.0009 to +0.0002) with xgb on 10938 rows outside the fold. Not worth a TabPFN run.,4.1
+007_ordered_education_workmode,baseline,skip,-7e-05,-0.00017,2e-05,0.84055,0.84062,27,10938,xgb,,No gain a second model can see: -0.0001 AUC over baseline (-0.0002 to +0.0000) with xgb on 10938 rows outside the fold. Not worth a TabPFN run.,3.1
+008_no_sign_flip,baseline,approve,,,,0.84062,0.84062,27,10938,xgb,baseline,"Not judged: same columns as baseline, only the model settings change.",0.0
+009_no_flip_original_rates,baseline,skip,,,,0.84023,0.84062,54,10938,xgb,006_original_value_rates,"Same columns as 006_original_value_rates, which the gate skipped.",0.2
+010_no_flip_two_pipelines,008_no_sign_flip,approve,,,,0.84062,0.84062,27,10938,xgb,008_no_sign_flip,"Not judged: same columns as 008_no_sign_flip, only the model settings change.",0.0

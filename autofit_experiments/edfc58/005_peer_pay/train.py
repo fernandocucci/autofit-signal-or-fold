@@ -1,0 +1,83 @@
+"""Career ratios + pay relative to peers."""
+import numpy as np
+import pandas as pd
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.pipeline import Pipeline
+
+from autofit.core import evaluate, get_model, unlabeled_rows
+
+
+class CareerRatios(BaseEstimator, TransformerMixin):
+    """Row-wise ratios between career columns (no fitting needed)."""
+
+    def fit(self, X, y=None):
+        return self
+
+    def transform(self, X):
+        X = X.copy()
+        num = lambda c: pd.to_numeric(X[c], errors="coerce").astype(float)
+        yac, tot = num("years_at_company"), num("total_working_years")
+        X["tenure_share"] = yac / (tot + 1.0)
+        X["promo_stall"] = num("years_since_promotion") / (yac + 1.0)
+        X["years_per_employer"] = tot / (num("num_prior_companies") + 1.0)
+        X["career_start_age"] = num("age") - tot
+        X["income_per_level"] = num("monthly_income") / num("job_level").clip(lower=1)
+        X["income_per_year_exp"] = num("monthly_income") / (tot + 1.0)
+        return X
+
+
+class PeerPay(BaseEstimator, TransformerMixin):
+    """Pay compared with the median pay of the same role+level and the same role.
+
+    Medians are learned in fit() from training rows plus the rows to predict
+    (pay only, no target); unseen groups fall back to wider groups / overall.
+    """
+
+    def fit(self, X, y=None):
+        rows = unlabeled_rows()
+        both = X if rows is None else pd.concat([X, rows])
+        inc = pd.to_numeric(both["monthly_income"], errors="coerce")
+        role = both["job_role"].astype(str)
+        lvl = pd.to_numeric(both["job_level"], errors="coerce")
+        df = pd.DataFrame({"inc": inc, "role": role, "lvl": lvl})
+        self.overall_ = float(inc.median())
+        self.by_level_ = df.groupby("lvl")["inc"].median().to_dict()
+        self.by_role_ = df.groupby("role")["inc"].median().to_dict()
+        g = df.groupby(["role", "lvl"])["inc"].agg(["median", "size"])
+        self.by_role_level_ = g.loc[g["size"] >= 20, "median"].to_dict()
+        return self
+
+    def transform(self, X):
+        X = X.copy()
+        inc = pd.to_numeric(X["monthly_income"], errors="coerce").astype(float)
+        role = X["job_role"].astype(str).tolist()
+        lvl = pd.to_numeric(X["job_level"], errors="coerce").tolist()
+        lvl_med = np.array([self.by_level_.get(l, self.overall_) for l in lvl], dtype=float)
+        role_med = np.array([self.by_role_.get(r, self.overall_) for r in role], dtype=float)
+        rl_med = np.array([self.by_role_level_.get((r, l), lm) for r, l, lm in zip(role, lvl, lvl_med)], dtype=float)
+        X["pay_vs_role_level"] = inc.values / rl_med
+        X["pay_vs_level"] = inc.values / lvl_med
+        X["pay_vs_role"] = inc.values / role_med
+        return X
+
+
+pipeline = Pipeline([
+    ("ratios", CareerRatios()),
+    ("peer_pay", PeerPay()),
+    ("model", get_model("tabpfn")),
+])
+
+evaluate(
+    pipeline,
+    data_path="train.csv",
+    target="target",
+    task="classification",
+    metric="roc_auc",
+    experiment_name="peer_pay",
+    description="Keeps the career measures and adds how each person's pay compares with the typical (median) pay of people in the same job role and level, the same level, and the same role. Being paid below peers is a classic reason to quit. The typical pay is learned from the data used for training, never from the outcome.",
+    based_on="004_career_ratios",
+    single_fold=True,
+    n_repeats=1,
+    n_splits=8,
+    timeout=1800,
+)

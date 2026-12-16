@@ -1,0 +1,14 @@
+experiment,model,val,hold
+baseline,tabpfn4,0.83421,0.8325
+baseline,xgbes,0.83358,0.83208
+676493_004_user_logreg_score,xgbes,0.83342,0.83206
+676493_005_user_pairwise_products,xgbes,0.83335,0.83223
+676493_006_original_value_rates,xgbes,0.83383,0.83214
+676493_007_ordered_education_workmode,xgbes,0.83357,0.8321
+edfc58_004_career_ratios,tabpfn4,0.83467,0.83257
+edfc58_004_career_ratios,xgbes,0.83367,0.83208
+edfc58_005_peer_pay,tabpfn4,0.83422,0.83244
+edfc58_005_peer_pay,xgbes,0.8341,0.83218
+edfc58_006_strain_scores,xgbes,0.83289,0.83122
+edfc58_007_value_counts,xgbes,0.83342,0.83195
+edfc58_008_reward_gap,xgbes,0.83427,0.83186
