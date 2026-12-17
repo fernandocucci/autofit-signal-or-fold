@@ -60,7 +60,7 @@ def paired_gain(y, p, base, n=300, seed=0):
 
 class Gate:
     def __init__(self, session, check=None):
-        self.work = os.path.join(os.path.expanduser(session if os.path.isdir(session) else f"~/.autofit/sessions/{session}"), "work")
+        self.work = os.path.join(os.path.abspath(os.path.expanduser(session if os.path.isdir(session) else f"~/.autofit/sessions/{session}")), "work")
         self.exps = glob.glob(f"{self.work}/experiments_*")[0]
         df = pd.read_csv(f"{self.work}/train.csv")
         y = df.pop("target")

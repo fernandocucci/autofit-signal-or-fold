@@ -24,7 +24,11 @@ The right panel shows the scripts of the live session, decided again by the corr
 ```bash
 uv pip install --python "$(which autofit-python)" xgboost     # one time
 
-autofit start flights.csv --target late15 --approval ...      # each experiment waits for a yes or a no
+autofit start flights.csv --target late15 --approval --max-iterations 10 \
+  --table previous_legs=previous_legs.csv --table-key previous_legs=id \
+  --table origin_departures=origin_departures.csv --table-key origin_departures=id \
+  --table dest_arrivals=dest_arrivals.csv --table-key dest_arrivals=id \
+  --context "One row is a US domestic flight ..."              # each experiment waits for a yes or a no
 autofit-python src/autofit_gate.py -s <session> --check "month == 11"
 ```
 
@@ -174,9 +178,20 @@ What the table shows:
 
 My first XGBoost run for this test used a fixed number of trees. With that setting, 5 column sets looked clearly worse. This was an effect of the fixed tree count, not of the columns. The results use a tree count that is selected for each column set. This is the same class of error as the wrong skip above: the tree count of the second model must be correct before its answer means something.
 
+## Run the example (3 minutes, no account, no tokens)
+
+`example/session/` is a small copy of the flights session `806daf`: 10,000 of the 40,000 flights, the lookup rows that join to them, and the 14 scripts that the Autofit agent wrote. You need Autofit 0.1.2 for `autofit-python`. You do not need a TabPFN login.
+
+```bash
+uv pip install --python "$(which autofit-python)" xgboost
+autofit-python src/autofit_gate.py -s example/session --replay --check "month == 11" --log example/decisions.csv
+```
+
+The gate prints one decision for each script, with the numbers and the reason. `example/decisions.csv` holds the output of my run. With one quarter of the rows, the intervals are wider, and some decisions are different from the decisions on the full session (`transfer/gate/806daf.csv`). The large steps (004 and 005) get the same answer. `example/make_example.py` made the folder from the full session.
+
 ## How to run it again
 
-You need Autofit 0.1.2 with a TabPFN login and the session folders in `~/.autofit/sessions/`. The attrition case needs the competition files in `data/` (Kaggle rules do not let me include them). The flights case needs the BTS on-time files for October to December 2019 in `data_flights/` (`src/flights_build.py`).
+The full results need Autofit 0.1.2 with a TabPFN login and the session folders in `~/.autofit/sessions/`. A new Autofit session on the same data writes new scripts, so the commands below repeat my numbers only from my session folders. The example above is the part that runs with no more files. The attrition case needs the competition files in `data/` (Kaggle rules do not let me include them). The flights case needs the BTS on-time files for October to December 2019 in `data_flights/` (`src/flights_build.py`).
 
 ```bash
 pip install -r requirements.txt
@@ -204,5 +219,6 @@ python src/transfer_report.py flights                                    # write
 | `reports/` | The Autofit report of each of the four sessions |
 | `autofit_experiments/` | The scripts that the Autofit agent wrote, and the leaderboard of each session |
 | `video/` | Source of the video (Remotion). `python build.py v01` makes it again from `transfer/gate/` |
+| `example/` | A small session that the gate can replay with no account: data, scripts and the decisions of my run |
 | `src/flights_build.py` | The flights table and its three lookup tables |
 | `src/gbdt_full.py` | The 100,000 held-out attrition rows, and XGBoost on the full table |

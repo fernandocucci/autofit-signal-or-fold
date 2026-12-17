@@ -1,0 +1,15 @@
+experiment,parent,decision,gain,lo,hi,auc,parent_auc,columns,rows_check,model,same_as,reason,seconds
+002_portfolio_preprocess,baseline,approve,,,,0.54277,0.54277,12,3282,xgb,baseline,"Not judged: same columns as baseline, only the model settings change.",9.6
+003_portfolio_autocat,baseline,approve,,,,0.54277,0.54277,12,3282,xgb,baseline,"Not judged: same columns as baseline, only the model settings change.",0.1
+004_prev_legs,baseline,approve,0.12424,0.1039,0.14419,0.66701,0.54277,48,3282,xgb,,Signal: +0.1242 AUC over baseline (+0.1039 to +0.1442) with xgb on 3282 rows outside the fold.,12.4
+005_airport_delays,004_prev_legs,approve,0.0158,0.00826,0.02359,0.68281,0.66701,96,3282,xgb,,Signal: +0.0158 AUC over 004_prev_legs (+0.0083 to +0.0236) with xgb on 3282 rows outside the fold.,14.3
+006_traffic_anomaly,005_airport_delays,skip,-0.0034,-0.00962,0.00273,0.67941,0.68281,110,3282,xgb,,No gain a second model can see: -0.0034 AUC over 005_airport_delays (-0.0096 to +0.0027) with xgb on 3282 rows outside the fold. Not worth a TabPFN run.,21.0
+007_late_rates,005_airport_delays,approve,0.02116,0.00813,0.03323,0.70397,0.68281,118,3282,xgb,,Signal: +0.0212 AUC over 005_airport_delays (+0.0081 to +0.0332) with xgb on 3282 rows outside the fold.,21.8
+008_turnaround,005_airport_delays,skip,-0.00149,-0.00566,0.00331,0.68132,0.68281,116,3282,xgb,,No gain a second model can see: -0.0015 AUC over 005_airport_delays (-0.0057 to +0.0033) with xgb on 3282 rows outside the fold. Not worth a TabPFN run.,16.2
+009_no_sign_flip,005_airport_delays,skip,,,,0.67941,0.68281,110,3282,xgb,006_traffic_anomaly,"Same columns as 006_traffic_anomaly, which the gate skipped.",0.3
+010_holiday_distance,005_airport_delays,skip,-0.00101,-0.00619,0.00402,0.6818,0.68281,111,3282,xgb,,No gain a second model can see: -0.0010 AUC over 005_airport_delays (-0.0062 to +0.0040) with xgb on 3282 rows outside the fold. Not worth a TabPFN run.,18.9
+011_chain_propagation,005_airport_delays,skip,0.00635,-0.00021,0.01381,0.68915,0.68281,123,3282,xgb,,No gain a second model can see: +0.0063 AUC over 005_airport_delays (-0.0002 to +0.0138) with xgb on 3282 rows outside the fold. Not worth a TabPFN run.,22.4
+012_airport_trend,005_airport_delays,approve,0.0078,0.00162,0.01497,0.6906,0.68281,139,3282,xgb,,Signal: +0.0078 AUC over 005_airport_delays (+0.0016 to +0.0150) with xgb on 3282 rows outside the fold.,23.1
+013_airline_airport_typical,012_airport_trend,skip,-0.00053,-0.0045,0.00366,0.69008,0.6906,153,3282,xgb,,No gain a second model can see: -0.0005 AUC over 012_airport_trend (-0.0045 to +0.0037) with xgb on 3282 rows outside the fold. Not worth a TabPFN run.,18.5
+014_no_outlier_clip,012_airport_trend,approve,,,,0.6906,0.6906,139,3282,xgb,012_airport_trend,"Not judged: same columns as 012_airport_trend, only the model settings change.",0.3
+015_schedule_padding,014_no_outlier_clip,skip,0.00077,-0.00285,0.00437,0.69138,0.6906,142,3282,xgb,,No gain a second model can see: +0.0008 AUC over 014_no_outlier_clip (-0.0028 to +0.0044) with xgb on 3282 rows outside the fold. Not worth a TabPFN run.,18.4
