@@ -2,6 +2,10 @@
 
 Advent of TabPFN-4, Door 3 (Impress the Grandmaster). An improvement for Autofit.
 
+[![Watch the video (1 min 53 s)](video/poster.jpg)](https://youtu.be/sV_ffrh9jnQ)
+
+Video (1 min 53 s): https://youtu.be/sV_ffrh9jnQ (file: [video/door03.mp4](video/door03.mp4))
+
 **Autofit gives each experiment a score on a fold. The gate tests the experiment first, on a laptop, with XGBoost, and tells Autofit to run it or to skip it.** It connects to the approval mode of Autofit, so it needs no change in Autofit.
 
 Measured on four Autofit sessions and two datasets:
@@ -199,5 +203,6 @@ python src/transfer_report.py flights                                    # write
 | `src/transfer_*.py`, `transfer/attrition/`, `transfer/flights/` | The transfer test: each column set on TabPFN-4 and XGBoost, on the fold and on new rows |
 | `reports/` | The Autofit report of each of the four sessions |
 | `autofit_experiments/` | The scripts that the Autofit agent wrote, and the leaderboard of each session |
+| `video/` | Source of the video (Remotion). `python build.py v01` makes it again from `transfer/gate/` |
 | `src/flights_build.py` | The flights table and its three lookup tables |
 | `src/gbdt_full.py` | The 100,000 held-out attrition rows, and XGBoost on the full table |
