@@ -1,0 +1,60 @@
+[
+ {
+  "id": "hook",
+  "beats": [
+   "Autofit writes experiments for TabPFN-4. | Each experiment costs tokens.",
+   "On my first table, Autofit tried {n_noise} sets of new columns. | On new rows, none of them helped.",
+   "So before I pay for an idea, | I want a second opinion."
+  ]
+ },
+ {
+  "id": "gate",
+  "beats": [
+   "This is the gate. | Autofit writes an experiment, and waits. | XGBoost tests it on my laptop, | on rows that the fold does not use.",
+   "If the gain is clearly above zero: | run it. | If not: | fold.",
+   "Ten to twenty five seconds. | No tokens. | No change in Autofit."
+  ]
+ },
+ {
+  "id": "noise",
+  "beats": [
+   "Case one. Employee attrition. | {n_noise} column sets.",
+   "No interval is above zero. | The gate skips all {n_noise}.",
+   "TabPFN-4, on one hundred thousand new rows, | agrees: nothing was lost."
+  ]
+ },
+ {
+  "id": "signal",
+  "beats": [
+   "Case two. Flight delays. | Here the ideas are real.",
+   "The gate approves {n_signal} column sets, | and skips the rest.",
+   "On thirty thousand new flights, | TabPFN-4 scores the same."
+  ]
+ },
+ {
+  "id": "tokens",
+  "beats": [
+   "Three finished sessions. | The gate skips {skipped} of {total} experiments. | {pct} percent of the tokens, | and the same score at the end."
+  ]
+ },
+ {
+  "id": "live",
+  "beats": [
+   "Then I let it run live, with no person in the loop. | The agent wrote {live_written} experiments. The gate skipped {live_skipped}.",
+   "Same score on new flights. | One hundred eight thousand tokens. | The session without the gate used one hundred eighty thousand."
+  ]
+ },
+ {
+  "id": "mistake",
+  "beats": [
+   "It also made one mistake. | It skipped an idea that TabPFN-4 liked.",
+   "The cause: XGBoost stopped after nine trees. | I corrected it, and the repository shows both versions."
+  ]
+ },
+ {
+  "id": "close",
+  "beats": [
+   "Signal, | or fold. | Ask the cheap model first."
+  ]
+ }
+]
