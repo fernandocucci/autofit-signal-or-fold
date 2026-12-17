@@ -9,3 +9,4 @@ __pycache__/
 *.log
 data_flights/
 transfer/*/preds_other/
+data_flights_q2/

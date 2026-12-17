@@ -178,6 +178,18 @@ What the table shows:
 
 My first XGBoost run for this test used a fixed number of trees. With that setting, 5 column sets looked clearly worse. This was an effect of the fixed tree count, not of the columns. The results use a tree count that is selected for each column set. This is the same class of error as the wrong skip above: the tree count of the second model must be correct before its answer means something.
 
+## A new session with the corrected gate
+
+The correction above was checked on the same sessions that showed the error. This section is the test on data that the gate did not see.
+
+**The plan, written before the run** (see the date of this commit):
+
+- Data: US flights from April to June 2019, made by `src/flights_build.py` with the same rules. 40,000 flights, June is the validation fold.
+- Autofit with `--approval` and a budget of 8 runs. The corrected gate is the only reviewer and checks on May (`--check "month == 5"`).
+- After the session, TabPFN-4 scores two column sets on 30,000 other June flights: the experiment that the session keeps (K), and the skipped experiment with the largest XGBoost gain in the gate log (S).
+- The gate fails if S is above K and the 95% interval of the difference (300 paired bootstrap samples) is above zero. That is the form of the wrong skip above. If not, the gate passes.
+- I report the result if it passes and if it fails.
+
 ## Run the example (3 minutes, no account, no tokens)
 
 `example/session/` is a small copy of the flights session `806daf`: 10,000 of the 40,000 flights, the lookup rows that join to them, and the 14 scripts that the Autofit agent wrote. You need Autofit 0.1.2 for `autofit-python`. You do not need a TabPFN login.
