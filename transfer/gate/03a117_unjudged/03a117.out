@@ -1,0 +1,7 @@
+gate: 12912 rows to fit, 13492 rows to check
+gate: APPROVE 002_rotation_features  Not judged: the gate failed on this script (KeyError: 'pipeline').  [0.2s]
+gate: APPROVE 003_airport_conditions  Not judged: the gate failed on this script (KeyError: 'pipeline').  [0.2s]
+gate: APPROVE 004_calendar_clock  Not judged: the gate failed on this script (KeyError: 'pipeline').  [0.2s]
+gate: APPROVE 005_delay_norms  Not judged: the gate failed on this script (KeyError: 'pipeline').  [0.2s]
+gate: APPROVE 006_rotation_context  Not judged: the gate failed on this script (KeyError: 'pipeline').  [0.2s]
+gate: APPROVE 007_mark_categoricals  Not judged: the gate failed on this script (KeyError: 'pipeline').  [0.2s]

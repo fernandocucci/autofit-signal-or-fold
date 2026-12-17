@@ -190,6 +190,31 @@ The correction above was checked on the same sessions that showed the error. Thi
 - The gate fails if S is above K and the 95% interval of the difference (300 paired bootstrap samples) is above zero. That is the form of the wrong skip above. If not, the gate passes.
 - I report the result if it passes and if it fails.
 
+**What happened** (session `03a117`).
+
+The live run failed, and the cause was a second error in the gate. In this session the Autofit agent put the `evaluate()` call under `if __name__ == "__main__":`. The gate could not read those scripts. Its rule for a script that it cannot read is "approve", so it approved 6 experiments and judged none (`transfer/gate/03a117_unjudged/`). I paused the session after 7 of 8 runs, corrected the gate (one line), and decided the finished session with `--replay`. Thus this test is a replay on a new session and a new period. It is not a live session, and the plan said live.
+
+| Experiment | Autofit fold (June) | Gate, XGBoost on May | Decision |
+|---|---|---|---|
+| 002 rotation features | 0.8007 | +0.1264 (+0.1148 to +0.1385) | approve |
+| 003 airport conditions | 0.8122 | +0.0145 (+0.0102 to +0.0189) | approve |
+| 004 calendar and clock (first for Autofit) | 0.8128 | +0.0015 (-0.0029 to +0.0058) | skip |
+| 005 delay norms | 0.8116 | -0.0006 (-0.0035 to +0.0025) | skip |
+| 006 rotation context | 0.8126 | +0.0079 (+0.0028 to +0.0127) | approve |
+| 007 mark categoricals | 0.8114 | same columns as 004 | skip |
+
+K is 006 and S is 004. On the 30,000 other June flights:
+
+| | TabPFN-4 | XGBoost |
+|---|---|---|
+| K: 006, kept by the gate | 0.80793 | 0.75576 |
+| S: 004, skipped by the gate | 0.80726 | 0.75388 |
+| S minus K | -0.00067 (-0.00152 to +0.00012) | -0.00188 (-0.00379 to +0.00013) |
+
+The gate passes: the skipped experiment is not above the kept one. The gate skipped the experiment that Autofit ranked first, and TabPFN-4 on new flights does not put it first.
+
+Two limits. Experiment 006 builds on 004, so its columns include the calendar columns that the gate skipped as a separate step. And the gate skipped 3 of the 6 experiments that ran, but those tokens were used, because the live gate judged nothing.
+
 ## Run the example (3 minutes, no account, no tokens)
 
 `example/session/` is a small copy of the flights session `806daf`: 10,000 of the 40,000 flights, the lookup rows that join to them, and the 14 scripts that the Autofit agent wrote. You need Autofit 0.1.2 for `autofit-python`. You do not need a TabPFN login.
@@ -228,7 +253,7 @@ python src/transfer_report.py flights                                    # write
 | `src/models.py` | XGBoost, used by the gate and by the transfer test |
 | `transfer/gate/` | Each decision of the gate, with its numbers and its reason. `v1/` holds the first version |
 | `src/transfer_*.py`, `transfer/attrition/`, `transfer/flights/` | The transfer test: each column set on TabPFN-4 and XGBoost, on the fold and on new rows |
-| `reports/` | The Autofit report of each of the four sessions |
+| `reports/` | The Autofit report of each of the five sessions |
 | `autofit_experiments/` | The scripts that the Autofit agent wrote, and the leaderboard of each session |
 | `video/` | Source of the video (Remotion). `python build.py v01` makes it again from `transfer/gate/` |
 | `example/` | A small session that the gate can replay with no account: data, scripts and the decisions of my run |

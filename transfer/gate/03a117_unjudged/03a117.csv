@@ -1,0 +1,7 @@
+experiment,parent,decision,gain,lo,hi,auc,parent_auc,columns,rows_check,model,same_as,reason,seconds
+002_rotation_features,baseline,approve,,,,,,,13492,xgb,,Not judged: the gate failed on this script (KeyError: 'pipeline').,0.2
+003_airport_conditions,002_rotation_features,approve,,,,,,,13492,xgb,,Not judged: the gate failed on this script (KeyError: 'pipeline').,0.2
+004_calendar_clock,003_airport_conditions,approve,,,,,,,13492,xgb,,Not judged: the gate failed on this script (KeyError: 'pipeline').,0.2
+005_delay_norms,004_calendar_clock,approve,,,,,,,13492,xgb,,Not judged: the gate failed on this script (KeyError: 'pipeline').,0.2
+006_rotation_context,004_calendar_clock,approve,,,,,,,13492,xgb,,Not judged: the gate failed on this script (KeyError: 'pipeline').,0.2
+007_mark_categoricals,004_calendar_clock,approve,,,,,,,13492,xgb,,Not judged: the gate failed on this script (KeyError: 'pipeline').,0.2

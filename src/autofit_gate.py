@@ -32,7 +32,7 @@ def capture(train_py):
     cwd = os.getcwd()
     os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(train_py)))))  # the session's work dir
     try:
-        runpy.run_path(train_py)
+        runpy.run_path(train_py, run_name="__main__")  # some scripts call evaluate() under an `if __name__` guard
     finally:
         os.chdir(cwd)
     return [step for _, step in getattr(_seen["pipeline"], "steps", [])[:-1]]
@@ -161,8 +161,8 @@ def main():
     log = a.log or f"gate_{os.path.basename(a.session.rstrip('/'))}.csv"
     rows = []
 
-    def decide(name):
-        rows.append(gate.judge(name))
+    def decide(name, mode="live"):
+        rows.append({**gate.judge(name), "mode": mode})
         with open(log, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
             w.writeheader(); w.writerows(rows)
@@ -172,8 +172,13 @@ def main():
         for d in sorted(glob.glob(f"{gate.exps}/[0-9]*_*/train.py")):
             name = os.path.basename(os.path.dirname(d))
             if not name.endswith("_" + BASE):
-                decide(name)
+                decide(name, "replay")
         return
+    # A session that already ran experiments: decide those first, so the gate knows which ones it would have skipped.
+    for d in sorted(glob.glob(f"{gate.exps}/[0-9]*_*/result.json")):
+        name = os.path.basename(os.path.dirname(d))
+        if not name.endswith("_" + BASE):
+            decide(name, "replay")
     in_a_row = 0
     while True:
         st = autofit("wait", "-s", a.session, "--every", "0", "--timeout", "600")

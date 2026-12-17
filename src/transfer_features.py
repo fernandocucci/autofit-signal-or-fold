@@ -3,7 +3,7 @@
 Takes each experiment's feature steps from its own train.py (autofit_gate.capture),
 fits them on the session's training rows, and saves the transformed
 training rows, validation fold and held-out rows. Run with autofit-python.
-Usage: autofit-python src/transfer_features.py attrition | flights
+Usage: autofit-python src/transfer_features.py attrition | flights | flights_q2
 """
 import glob, os, sys
 import numpy as np, pandas as pd
@@ -25,6 +25,8 @@ EXPS = {
                 "94f9be": ["002_aircraft_history", "003_airport_conditions", "004_track_record", "005_holiday_calendar",
                            "008_airport_trouble_level", "009_growing_trouble", "011_realistic_forecast", "012_widespread_or_few",
                            "013_own_airline_day", "014_unusual_day", "016_how_late"]},
+    # a new period (April to June 2019), decided by the corrected gate: what it keeps and the best one it skipped
+    "flights_q2": {"03a117": ["004_calendar_clock", "006_rotation_context"]},
 }[case]
 first = next(iter(EXPS))
 work = f"{SESS}/{first}/work"
@@ -39,7 +41,7 @@ if case == "attrition":
     Xtr, ytr, Xva = df[~mask], y[~mask], df[mask]
     pos = "Yes"
 else:
-    F = f"{ROOT}/data_flights"
+    F = f"{ROOT}/data_{case}"  # data_flights, data_flights_q2
     hold = pd.read_csv(f"{F}/holdout_flights.csv"); y_hold = hold.pop("late15"); hold = hold[df.columns]
     Xtr, ytr, Xva = df[~mask], y[~mask], df[mask]  # the fold column: October-November train, December validates
     pos = 1

@@ -1,0 +1,8 @@
+gate: 12912 rows to fit, 13492 rows to check
+gate: APPROVE 002_rotation_features  Signal: +0.1264 AUC over baseline (+0.1148 to +0.1385) with xgb on 13492 rows outside the fold.  [25.0s]
+gate: APPROVE 003_airport_conditions  Signal: +0.0145 AUC over 002_rotation_features (+0.0102 to +0.0189) with xgb on 13492 rows outside the fold.  [23.5s]
+gate: SKIP    004_calendar_clock  No gain a second model can see: +0.0015 AUC over 003_airport_conditions (-0.0029 to +0.0058) with xgb on 13492 rows outside the fold. Not worth a TabPFN run.  [25.5s]
+gate: SKIP    005_delay_norms  No gain a second model can see: -0.0006 AUC over 003_airport_conditions (-0.0035 to +0.0025) with xgb on 13492 rows outside the fold. Not worth a TabPFN run.  [26.9s]
+gate: APPROVE 006_rotation_context  Signal: +0.0079 AUC over 003_airport_conditions (+0.0028 to +0.0127) with xgb on 13492 rows outside the fold.  [28.2s]
+gate: SKIP    007_mark_categoricals  Same columns as 004_calendar_clock, which the gate skipped.  [0.9s]
+gate: SKIP    008_tail_preprocess  Same columns as 004_calendar_clock, which the gate skipped.  [0.8s]

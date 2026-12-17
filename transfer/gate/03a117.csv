@@ -1,0 +1,8 @@
+experiment,parent,decision,gain,lo,hi,auc,parent_auc,columns,rows_check,model,same_as,reason,seconds,mode
+002_rotation_features,baseline,approve,0.12635,0.11478,0.13854,0.7172,0.59084,48,13492,xgb,,Signal: +0.1264 AUC over baseline (+0.1148 to +0.1385) with xgb on 13492 rows outside the fold.,25.0,replay
+003_airport_conditions,002_rotation_features,approve,0.01454,0.01019,0.01888,0.73174,0.7172,126,13492,xgb,,Signal: +0.0145 AUC over 002_rotation_features (+0.0102 to +0.0189) with xgb on 13492 rows outside the fold.,23.5,replay
+004_calendar_clock,003_airport_conditions,skip,0.00147,-0.00287,0.00576,0.73321,0.73174,137,13492,xgb,,No gain a second model can see: +0.0015 AUC over 003_airport_conditions (-0.0029 to +0.0058) with xgb on 13492 rows outside the fold. Not worth a TabPFN run.,25.5,replay
+005_delay_norms,003_airport_conditions,skip,-0.00059,-0.0035,0.00246,0.73115,0.73174,158,13492,xgb,,No gain a second model can see: -0.0006 AUC over 003_airport_conditions (-0.0035 to +0.0025) with xgb on 13492 rows outside the fold. Not worth a TabPFN run.,26.9,replay
+006_rotation_context,003_airport_conditions,approve,0.00787,0.00276,0.01265,0.73961,0.73174,164,13492,xgb,,Signal: +0.0079 AUC over 003_airport_conditions (+0.0028 to +0.0127) with xgb on 13492 rows outside the fold.,28.2,replay
+007_mark_categoricals,003_airport_conditions,skip,,,,0.73321,0.73174,137,13492,xgb,004_calendar_clock,"Same columns as 004_calendar_clock, which the gate skipped.",0.9,replay
+008_tail_preprocess,003_airport_conditions,skip,,,,0.73321,0.73174,137,13492,xgb,004_calendar_clock,"Same columns as 004_calendar_clock, which the gate skipped.",0.8,replay
