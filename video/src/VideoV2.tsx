@@ -199,10 +199,10 @@ const Signal: React.FC<{ d: Data }> = ({ d }) => {
     <Card from={4} to={5}>
       <Small>TabPFN-4 · ROC AUC on 30,000 new flights</Small>
       <div style={{ display: "flex", gap: 90, marginTop: 40 }}>
-        <div><Num size={196} color={C.blue}>{Number(d.facts.flights_gated).toFixed(4)}</Num><Small color={C.blue} style={{ marginTop: 16 }}>with the gate · {d.facts.n_signal} column sets</Small></div>
-        <div><Num size={196}>{Number(d.facts.flights_autofit).toFixed(4)}</Num><Small style={{ marginTop: 16 }}>Autofit alone · all experiments</Small></div>
+        <div><Num size={196} color={C.blue}>{Number(d.facts.flights_gated).toFixed(4)}</Num><Small color={C.blue} style={{ marginTop: 16 }}>with the gate · {d.facts.flights_run} of {d.facts.flights_total} experiments run</Small></div>
+        <div><Num size={196}>{Number(d.facts.flights_autofit).toFixed(4)}</Num><Small style={{ marginTop: 16 }}>Autofit alone · {d.facts.flights_total} of {d.facts.flights_total} experiments run</Small></div>
       </div>
-      <A at={5}><T size={112} style={{ marginTop: 60 }}>The <I>same</I> score.</T><Small style={{ marginTop: 16 }}>difference {sg(d.facts.flights_diff)} · interval {sg(d.facts.flights_lo)} to {sg(d.facts.flights_hi)}</Small></A>
+      <A at={5}><T size={112} style={{ marginTop: 60 }}>Fewer runs. <I>No score lost.</I></T><Small style={{ marginTop: 16 }}>difference {sg(d.facts.flights_diff)} · interval {sg(d.facts.flights_lo)} to {sg(d.facts.flights_hi)}</Small></A>
     </Card>
   </>
   );

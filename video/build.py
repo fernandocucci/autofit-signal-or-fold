@@ -39,6 +39,7 @@ facts = {
     "tokens_skipped": int(replay.tokens_skipped.sum()), "tokens_all": int(replay.tokens_all.sum()),
     "live_written": len(live), "live_skipped": int((live.decision == "skip").sum()),
     "noise_diff": e.tabpfn4_diff, "noise_lo": e.tabpfn4_lo, "noise_hi": e.tabpfn4_hi,
+    "flights_run": int(f.experiments - f.skipped), "flights_total": int(f.experiments),
     "flights_gated": f.tabpfn4_gated, "flights_autofit": f.tabpfn4_autofit,
     "flights_diff": f.tabpfn4_diff, "flights_lo": f.tabpfn4_lo, "flights_hi": f.tabpfn4_hi,
     # Measured after the sessions, not in a csv: see the README tables.
