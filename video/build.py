@@ -6,7 +6,7 @@ so a new replay only needs this script to run again.
 In script.json a "|" marks a cut: the picture moves to the next step when the
 word after it is spoken. Word times come from the speech engine.
 
-Usage: python build.py <version> [--no-render]      e.g. python build.py v02
+Usage: python build.py <version> [--no-render]      e.g. python build.py v02 --v2 for the SignalV2 design
 """
 import asyncio
 import hashlib
@@ -136,7 +136,7 @@ async def main():
     (ROOT / "public" / "data.json").write_text(json.dumps(data, indent=1))
     print(f"{n_words} words, {sum(s['frames'] for s in data['scenes']) / FPS:.0f} s")
     if "--no-render" not in sys.argv:
-        subprocess.check_call(["npx", "remotion", "render", "Main", f"out/door03_{sys.argv[1]}.mp4",
+        subprocess.check_call(["npx", "remotion", "render", "SignalV2" if "--v2" in sys.argv else "Main", f"out/door03_{sys.argv[1]}.mp4",
                                "--props=public/data.json", "--log=error"], cwd=ROOT)
 
 
