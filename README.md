@@ -28,7 +28,7 @@ autofit start flights.csv --target late15 --approval ...      # each experiment 
 autofit-python src/autofit_gate.py -s <session> --check "month == 11"
 ```
 
-With `--approval`, Autofit holds each experiment and gives the path of its `train.py`. For each experiment that waits, the gate does this:
+The gate uses the Autofit command line interface (`autofit wait`, `autofit approve`, `autofit skip`, `autofit stop`). You do not open Claude Code to start it. With `--approval`, Autofit holds each experiment and gives the path of its `train.py`. For each experiment that waits, the gate does this:
 
 1. **Rebuild the columns.** It runs the `train.py` with `evaluate()` and `get_model()` replaced, so the script gives its feature steps and TabPFN gets no call. Lookup tables work as they do in Autofit.
 2. **Use rows that the fold does not score.** It takes the training rows of the Autofit fold only and divides them in two parts: one to fit, one to check. `--check` is a pandas expression for the check rows (for data in time order, the latest rows). The default is a random 25%.
